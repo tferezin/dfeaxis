@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>DFeAxis — A camada de recebimento fiscal que o SAP DRC não tem</title>
+<title>DFeAxis — Captura fiscal automática da SEFAZ, sem armazenar nada</title>
 <meta name="description" content="Captura automática de NF-e, CT-e, CT-e OS, MDF-e e NFS-e na SEFAZ com entrega via API REST. Integração nativa SAP DRC e qualquer ERP. Trial 10 dias, sem cartão.">
 <meta name="robots" content="index, follow">
 <meta name="author" content="DFeAxis">
@@ -16,13 +16,17 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://www.googletagmanager.com">
 <link rel="preconnect" href="https://www.clarity.ms">
+
+<!-- Preload das 2 fontes hero self-hosted (peso 300 — usado em h1 + hero-p) -->
+<link rel="preload" as="font" type="font/woff2" href="/fonts/fraunces-300.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/fonts/outfit-300.woff2" crossorigin>
 <link rel="preload" as="image" href="/logo-dfeaxis.png">
 
 <!-- Open Graph / Facebook -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="DFeAxis">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:title" content="DFeAxis — A camada de recebimento fiscal que o SAP DRC não tem">
+<meta property="og:title" content="DFeAxis — Captura fiscal automática da SEFAZ, sem armazenar nada">
 <meta property="og:description" content="Captura automática de NF-e, CT-e, CT-e OS, MDF-e e NFS-e na SEFAZ com entrega via API REST. Integração nativa SAP DRC.">
 <meta property="og:image" content="https://www.dfeaxis.com.br/og-image-v2.jpg">
 <meta property="og:image:width" content="1200">
@@ -31,7 +35,7 @@
 
 <!-- Twitter / X -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="DFeAxis — A camada de recebimento fiscal que o SAP DRC não tem">
+<meta name="twitter:title" content="DFeAxis — Captura fiscal automática da SEFAZ, sem armazenar nada">
 <meta name="twitter:description" content="Captura automática de NF-e, CT-e, CT-e OS, MDF-e e NFS-e na SEFAZ com entrega via API REST. Integração nativa SAP DRC.">
 <meta name="twitter:image" content="https://www.dfeaxis.com.br/og-image-v2.jpg">
 
@@ -176,7 +180,17 @@ window.DFEAXIS_TRACKING = {
 })();
 </script>
 
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<!-- @font-face self-hosted das 2 fontes hero (peso 300 — usado em h1 + hero-p).
+     font-display:swap garante render imediato com fallback enquanto webfont carrega.
+     Latin only (subset U+0000-00FF) reduz cada arquivo em 60-80% vs full Google Fonts. -->
+<style>
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:300;font-display:swap;src:url('/fonts/fraunces-300.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Outfit';font-style:normal;font-weight:300;font-display:swap;src:url('/fonts/outfit-300.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+</style>
+
+<!-- Demais variantes (Fraunces 400/500/600/italic, Outfit 400-700, JetBrains Mono) via Google Fonts CDN —
+     já vem com font-display:swap automático (display=swap na URL) -->
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;0,600;1,400&family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 
 <style>
 :root{
@@ -285,7 +299,7 @@ button{font-family:inherit}
 .mck-pill.nfse{background:rgba(139,92,246,.16);color:#7c4dd1}
 .mck-badge-ok{background:rgba(34,197,94,.15);color:#15803d;font-size:9.5px;font-weight:700;padding:2px 7px;border-radius:9px}
 .mockup-live{position:absolute;top:-14px;right:-14px;background:#0c4a30;color:#fff;font-size:11px;font-weight:700;padding:6px 12px;border-radius:20px;letter-spacing:.04em;box-shadow:0 8px 24px rgba(12,74,48,.35);display:flex;align-items:center;gap:6px}
-.mockup-live::before{content:'';width:7px;height:7px;background:#4ade80;border-radius:50%;animation:pulse 1.5s infinite}
+.mockup-live::before{content:'';width:7px;height:7px;background:#4ade80;border-radius:50%}
 
 /* STATS BAR (fiscal.io style — números monstros) */
 #stats-hero{background:var(--dk);color:#fff;padding:32px 52px;border-top:1px solid rgba(255,255,255,.05)}
