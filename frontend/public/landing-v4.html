@@ -123,11 +123,8 @@
 <script>
 window.DFEAXIS_TRACKING = {
   GA4_ID:         "G-XZTRG63C53",
-  GTM_ID:         "GTM-PLACEHOLDER",
-  META_PIXEL_ID:  "PIXEL_PLACEHOLDER",
   GOOGLE_ADS_ID:  "AW-17594501081",
-  CLARITY_ID:     "wb36mtmtue",
-  LINKEDIN_ID:    "LINKEDIN_PLACEHOLDER"
+  CLARITY_ID:     "wb36mtmtue"
 };
 (function(){
   var T = window.DFEAXIS_TRACKING;
@@ -179,7 +176,7 @@ window.DFEAXIS_TRACKING = {
 })();
 </script>
 
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@300;400;500;600&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 
 <style>
 :root{
@@ -235,16 +232,17 @@ button{font-family:inherit}
   radial-gradient(ellipse 500px 400px at 85% 80%,rgba(22,56,120,.06) 0%,transparent 65%),
   radial-gradient(ellipse 400px 300px at 50% 100%,rgba(163,82,0,.04) 0%,transparent 60%)}
 .hero-split{position:relative;z-index:1;max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1.05fr 1fr;gap:60px;align-items:center;width:100%}
-.hero-text .eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(168,26,26,.08);color:#8c1515;border:1px solid rgba(168,26,26,.18);padding:6px 16px;border-radius:24px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-bottom:26px}
-.hero-text .eyebrow::before{content:'';width:7px;height:7px;background:#a81a1a;border-radius:50%;animation:pulse 2s infinite}
+.hero-text .eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--gr-l);color:var(--gr);border:1px solid rgba(12,74,48,.18);padding:6px 16px;border-radius:24px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-bottom:26px}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
 .hero-text h1{font-family:var(--fd);font-size:clamp(40px,4.8vw,64px);font-weight:300;line-height:1.04;letter-spacing:-.028em;color:var(--tx);margin-bottom:22px}
-.hero-text h1 strong{font-weight:500;color:var(--gr-m);font-style:italic}
+.hero-text h1 strong{font-weight:500;color:var(--gr-m)}
 .hero-text .hero-p{font-size:17px;font-weight:300;color:var(--tx2);line-height:1.7;margin-bottom:22px;max-width:560px}
 .hero-text .hero-p strong{font-weight:600;color:var(--tx)}
 .docs-pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px}
-.docs-pills span{background:var(--sur);border:1px solid var(--bdr);color:var(--tx);padding:6px 14px;border-radius:20px;font-size:12.5px;font-weight:600;letter-spacing:.01em}
-.docs-pills span.plus{background:var(--gr-l);color:var(--gr);border-color:rgba(12,74,48,.18)}
+.docs-pills a,.docs-pills span{background:var(--sur);border:1px solid var(--bdr);color:var(--tx);padding:6px 14px;border-radius:20px;font-size:12.5px;font-weight:600;letter-spacing:.01em;text-decoration:none;transition:all .15s;cursor:pointer}
+.docs-pills a:hover{background:var(--gr-xl);border-color:var(--gr-m);color:var(--gr);transform:translateY(-1px)}
+.docs-pills a.plus,.docs-pills span.plus{background:var(--gr-l);color:var(--gr);border-color:rgba(12,74,48,.18)}
+.docs-pills a.plus:hover{background:var(--gr-m);color:#fff}
 .hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px}
 .cta-p{padding:14px 28px;border-radius:10px;background:var(--gr);color:#fff;font-size:15px;font-weight:600;border:none;cursor:pointer;transition:all .15s;display:inline-flex;align-items:center;gap:8px}
 .cta-p:hover{background:var(--gr-m);transform:translateY(-1px);box-shadow:0 6px 20px rgba(12,74,48,.3)}
@@ -740,11 +738,11 @@ footer{background:var(--sur);border-top:1px solid var(--bdr);padding:36px 52px}
   <div class="hero-bg-fade"></div>
   <div class="hero-split">
     <div class="hero-text">
-      <div class="eyebrow">SAP GRC NFe acaba em 31/12/2025 · DRC inbound não cobre</div>
-      <h1>O SAP DRC não recebe NF-e<br>de fornecedores.<br><strong>O DFeAxis sim.</strong></h1>
-      <p class="hero-p">Capturamos <strong>NF-e, CT-e, CT-e OS, MDF-e e NFS-e</strong> direto da SEFAZ e entregamos no seu ERP via API REST. Sem middleware. Sem armazenamento. Captura em minutos após o upload do certificado.</p>
+      <div class="eyebrow">Para empresas que recebem NF-e, CT-e, MDF-e e NFS-e</div>
+      <h1>Capture NF-e, CT-e e MDF-e<br>da SEFAZ — <strong>sem armazenar nada.</strong></h1>
+      <p class="hero-p">Integração nativa com <strong>SAP DRC</strong> via API REST. Captura em minutos após upload do certificado. <strong>A única ferramenta com zero retention by design.</strong></p>
       <div class="docs-pills">
-        <span>NF-e</span><span>CT-e</span><span>MDF-e</span><span>NFS-e</span><span class="plus" title="Ciência automática pra liberar o XML completo. Demais manifestos (confirmação, desconhecimento, operação não realizada) são disparados manualmente pelo usuário.">+ ciência automática</span>
+        <a href="#features-tabs">NF-e</a><a href="#features-tabs">CT-e</a><a href="#features-tabs">MDF-e</a><a href="#features-tabs">NFS-e</a><a href="#features-tabs" class="plus" title="Ciência automática pra liberar o XML completo. Demais manifestos (confirmação, desconhecimento, operação não realizada) são disparados manualmente pelo usuário.">+ ciência automática</a>
       </div>
       <div class="hero-ctas">
         <button class="cta-p" onclick="DFEAXIS_CONVERT('cta_hero',{value:50});window.location.href='/signup'">Começar grátis — 10 dias</button>
@@ -752,8 +750,8 @@ footer{background:var(--sur);border-top:1px solid var(--bdr);padding:36px 52px}
       </div>
       <div class="trust-inline">
         <span>Sem cartão de crédito</span>
-        <span>Preço público</span>
-        <span>Integra com qualquer ERP</span>
+        <span>Trial 10 dias</span>
+        <span>Zero retention by design</span>
       </div>
     </div>
     <div class="hero-mockup">
