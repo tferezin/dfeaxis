@@ -30,7 +30,13 @@ MAX_OUTPUT_TOKENS = 1024
 TEMPERATURE = 0.3
 
 # Classificação silenciosa: só roda a partir do Nº turno + frequência
-ESCALATION_THRESHOLD_USER_TURNS = 4  # começa a classificar no 4º turno do user
+# 2026-07: threshold reduzido de 4 pra 3 depois do caso Marcio (conversation
+# 63fafd37-...) — lead qualificado de Ads (utm=v2_dor_xml, gclid) fez
+# exatamente 3 turnos técnicos e saiu antes do classificador rodar. Volume
+# atual (~1 conversa real por mês) suporta escalação um pouco mais agressiva
+# sem risco de spam. O classificador continua sendo conservador (should_escalate=false
+# por default) — o gate real é a decisão dele, não o threshold.
+ESCALATION_THRESHOLD_USER_TURNS = 3  # começa a classificar no 3º turno do user
 ESCALATION_CHECK_FREQUENCY = 2  # depois do threshold, classifica a cada 2 turnos
 
 PROMPTS_DIR = Path(__file__).resolve().parent.parent / "prompts"
